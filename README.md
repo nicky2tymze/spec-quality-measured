@@ -44,7 +44,7 @@ When you watch a capable model work, a clean split appears. Give it permission t
 
 That assumption is correct in most of software. It is wrong the moment the name is fixed by something outside the model: a test suite that calls a specific function, an interface another team already built against, a database table that already has a name. There, the model writes perfectly correct code and gives it the wrong name, and the whole thing fails to connect.
 
-This was tested on an outside benchmark, graded by tests written by other people, not by us. A model given the full description of a task but not the exact required name failed far more often than one given the name. Its code was right. It just called things by a different name than the contract demanded. Where a name is fixed by an outside contract, correct code with the wrong name is a total failure, and that turns out to be a large and overlooked source of what looks like AI getting code wrong.
+This was tested on an outside benchmark, graded by tests written by other people. A model given the full description of a task but not the exact required name failed far more often than one given the name. Its code was right. It just called things by a different name than the contract demanded. Where a name is fixed by an outside contract, correct code with the wrong name is a total failure, and that turns out to be a large and overlooked source of what looks like AI getting code wrong.
 
 ---
 
@@ -58,13 +58,13 @@ One example threads it all together. A spec for an averaging function never said
 
 ---
 
-## We checked our own work, hard
+## Checking the work, hard
 
 The most important part of this is not a result. It is the checking.
 
 The headline recovery number first looked even better than it should have, and the reason was an embarrassing one: the test harness was quietly handing the AI the name of the module, which is exactly the naming help the experiment was supposed to withhold. Caught, the honest floor dropped from a flattering number to nearly zero. That made the recovery look bigger, not smaller, but the point is that the bug was found and named rather than buried. A number that flatters you is the first place to look for a mistake.
 
-Then the whole thing was tested outside its own sandbox. The deepest weakness of work like this is that one person wrote the problems, the answer key, and the grader, so a perfect score can be partly circular. To break that, the method was run on outside benchmarks, with problems and graders written by other people. On one of them, a weak cheap model graded by tests we did not write jumped from 78 percent to 94 percent when given the structure, a gap solid enough to survive a proper statistical test. That does not fully escape the problem, because the answer key was still machine-read rather than resolved by a live human, and that last step is honestly flagged as unfinished. But it moves the result out of the sandbox and into the open.
+Then the whole thing was tested outside its own sandbox. The deepest weakness of work like this is that one person wrote the problems, the answer key, and the grader, so a perfect score can be partly circular. To break that, the method was run on outside benchmarks, with problems and graders written by other people. On one of them, a weak cheap model graded by tests written by other people jumped from 78 percent to 94 percent when given the structure, a gap solid enough to survive a proper statistical test. That does not fully escape the problem, because the answer key was still machine-read rather than resolved by a live human, and that last step is honestly flagged as unfinished. But it moves the result out of the sandbox and into the open.
 
 ---
 
@@ -74,13 +74,13 @@ The slogan is amplification, not democratization. The goal is not to lower the b
 
 If that is right, a lot of money currently spent on bigger models is spent on the wrong thing. The lever is the quality of the specification, not the size of the model. Buy a tighter spec, not a bigger brain.
 
-There is one more finding worth stating because it cuts against fashion. A version of this that wrapped the AI in the full ceremony of human software process, the stand-ups, the story tickets, the hand-offs, cost five to six times more and produced worse results. That ceremony exists to coordinate many humans who cannot share a memory. Pointed at a single AI that holds the whole problem in view at once, it is pure overhead. The structure that helps removes vagueness before the work. The structure that hurts imposes human bureaucracy on something that is not a group of humans.
+One more finding cuts against fashion. A version of this that wrapped the AI in the full ceremony of human software process, the stand-ups, the story tickets, the hand-offs, cost five to six times more and produced worse results. That ceremony exists to coordinate many humans who cannot share a memory. Pointed at a single AI that holds the whole problem in view at once, it is pure overhead. The structure that helps removes vagueness before the work. The structure that hurts imposes human bureaucracy on something that is not a group of humans.
 
 ---
 
 ## What this is not
 
-None of the core ideas here is brand new, and saying so plainly matters more than claiming otherwise. Measuring a process by planting known mistakes, asking clarifying questions when independent builds disagree, routing work to cheaper models, all of these exist in the research literature, some of it recent. This work arrived at them largely from scratch, without that literature in hand, which is worth noting honestly rather than dressing up as discovery. What is genuinely added is the integration of these pieces into one measured system, and one sharp empirical finding: that capable models reliably handle the behavior half of a spec and reliably skip the naming half.
+None of the core ideas here is brand new. Measuring a process by planting known mistakes, asking clarifying questions when independent builds disagree, routing work to cheaper models, all of these exist in the research literature, some of it recent. This work arrived at them largely from scratch, without that literature in hand, presented as independent derivation rather than discovery. What is genuinely added is the integration of these pieces into one measured system, and one sharp empirical finding: that capable models reliably handle the behavior half of a spec and reliably skip the naming half.
 
 And the honest open question remains the hardest one. In all of this, the person resolving the ambiguity was a stand-in, a model reading an answer key, not a real customer. Whether the same recovery holds when a live human is the one answering the questions is the most important thing left to test, and it is not done. The work is far enough along to be worth sharing and honest enough to say where it stops.
 
